@@ -988,8 +988,8 @@ final class WebShellViewController: UIViewController {
             return
         }
 
-        let failingURLString = (error.userInfo[NSURLErrorFailingURLErrorKey] as? URL)?.absoluteString
-            ?? (error.userInfo[NSURLErrorFailingURLStringErrorKey] as? String)
+        let failingURLString = (nsError.userInfo[NSURLErrorFailingURLErrorKey] as? URL)?.absoluteString
+            ?? (nsError.userInfo[NSURLErrorFailingURLStringErrorKey] as? String)
             ?? webView.url?.absoluteString
             ?? page.pendingURL
         if let failingURLString, SitePolicy.isInternal(failingURLString) {
